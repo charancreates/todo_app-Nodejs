@@ -1,0 +1,26 @@
+import mongoose from "mongoose";
+
+const Stringrequired = {
+  type: String,
+  required: true,
+};
+
+const schema = new mongoose.Schema({
+  title: Stringrequired,
+  description: Stringrequired,
+  isCompleted: {
+    type: Boolean,
+    default: false,
+  },
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+export const Task = mongoose.model("Tasks", schema);
